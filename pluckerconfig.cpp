@@ -41,7 +41,7 @@ QList<PluckerChannel> PluckerConfig::channels() const
 void PluckerConfig::load(const QString &syncPath)
 {
     m_channels.clear();
-    QString configFile = QDir(syncPath).filePath(QStringLiteral(".qpilotsync.conf"));
+    QString configFile = QDir(syncPath).filePath(QStringLiteral(".wildpalms.conf"));
     QSettings settings(configFile, QSettings::IniFormat);
 
     settings.beginGroup(QStringLiteral("Plucker"));
@@ -83,7 +83,7 @@ void PluckerConfig::load(const QString &syncPath)
 
 void PluckerConfig::save(const QString &syncPath)
 {
-    QString configFile = QDir(syncPath).filePath(QStringLiteral(".qpilotsync.conf"));
+    QString configFile = QDir(syncPath).filePath(QStringLiteral(".wildpalms.conf"));
     QSettings settings(configFile, QSettings::IniFormat);
 
     QStringList ids;

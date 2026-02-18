@@ -89,7 +89,7 @@ bool PluckerConduit::prepareExecution(Sync::SyncContext *context)
         m_config.load(context->syncFolderPath);
     }
 
-    m_outputDir = QDir::tempPath() + QStringLiteral("/qpilotsync-plucker-")
+    m_outputDir = QDir::tempPath() + QStringLiteral("/wildpalms-plucker-")
                   + QString::number(QCoreApplication::applicationPid());
     QDir().mkpath(m_outputDir);
     m_producedFiles.clear();

@@ -3,18 +3,18 @@
         "Name": "Plucker Conduit",
         "Description": "Fetches web content and installs as Plucker documents on Palm",
         "Icon": "text-html",
-        "Authors": [{ "Name": "QPilotSync contributors" }],
+        "Authors": [{ "Name": "Clinton Ignatov" }],
         "License": "GPL",
         "Version": "1.0.0",
         "Category": "Sync"
     },
-    "X-QPilotSync-ConduitId": "plucker",
-    "X-QPilotSync-ConduitType": "tool",
-    "X-QPilotSync-PalmCreatorId": "Plkr",
-    "X-QPilotSync-PalmDatabase": "",
-    "X-QPilotSync-RequiresDevice": true,
-    "X-QPilotSync-RunBefore": [],
-    "X-QPilotSync-RunAfter": ["memos", "contacts", "calendar", "todos"],
-    "X-QPilotSync-DefaultEnabled": false,
-    "X-QPilotSync-SortOrder": 50
+    "X-WildPalms-ConduitId": "plucker",
+    "X-WildPalms-ConduitType": "tool",
+    "X-WildPalms-PalmCreatorId": "Plkr",
+    "X-WildPalms-PalmDatabase": "",
+    "X-WildPalms-RequiresDevice": true,
+    "X-WildPalms-RunBefore": [],
+    "X-WildPalms-RunAfter": ["memos", "contacts", "calendar", "todos"],
+    "X-WildPalms-DefaultEnabled": false,
+    "X-WildPalms-SortOrder": 50
 }
