@@ -1,0 +1,3 @@
+[submodule "parser/PyPlucker"]
+	path = parser/PyPlucker
+	url = git@github.com:clintonthegeek/PyPlucker.git
