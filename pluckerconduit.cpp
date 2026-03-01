@@ -53,18 +53,28 @@ QString PluckerConduit::findPython() const
 QString PluckerConduit::parserPath() const
 {
 #ifdef PLUCKER_DATA_DIR
+    // Development build: source tree path
     QString path = QStringLiteral(PLUCKER_DATA_DIR "/parser/PyPlucker/Spider.py");
     if (QFile::exists(path)) return QFileInfo(path).canonicalFilePath();
 #endif
+    // Installed / AppImage: resolve relative to the executable
+    QString installed = QCoreApplication::applicationDirPath()
+        + QStringLiteral("/../share/wildpalms/plucker/parser/PyPlucker/Spider.py");
+    if (QFile::exists(installed)) return QFileInfo(installed).canonicalFilePath();
     return QString();
 }
 
 QString PluckerConduit::viewerPath() const
 {
 #ifdef PLUCKER_DATA_DIR
+    // Development build: source tree path
     QString path = QStringLiteral(PLUCKER_DATA_DIR "/viewer");
     if (QDir(path).exists()) return QFileInfo(path).canonicalFilePath();
 #endif
+    // Installed / AppImage: resolve relative to the executable
+    QString installed = QCoreApplication::applicationDirPath()
+        + QStringLiteral("/../share/wildpalms/plucker/viewer");
+    if (QDir(installed).exists()) return QFileInfo(installed).canonicalFilePath();
     return QString();
 }
 

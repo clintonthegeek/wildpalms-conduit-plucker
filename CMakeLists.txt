@@ -19,7 +19,17 @@ target_link_libraries(wildpalms_plucker
     Qt::Widgets
 )
 
-# Tell the plugin where to find its bundled data (parser + viewer PRCs)
-target_compile_definitions(wildpalms_plucker PRIVATE
-    PLUCKER_DATA_DIR="${CMAKE_CURRENT_SOURCE_DIR}"
-)
+# In dev builds, point directly at the source tree.
+# In installed builds, the plugin resolves data paths at runtime
+# relative to the plugin .so location.
+if(NOT WILDPALMS_INSTALLED)
+    target_compile_definitions(wildpalms_plucker PRIVATE
+        PLUCKER_DATA_DIR="${CMAKE_CURRENT_SOURCE_DIR}"
+    )
+endif()
+
+# Install Plucker data for AppImage / system install
+install(DIRECTORY parser/ DESTINATION share/wildpalms/plucker/parser
+    FILES_MATCHING PATTERN "*.py")
+install(DIRECTORY viewer/ DESTINATION share/wildpalms/plucker/viewer
+    FILES_MATCHING PATTERN "*.prc")
