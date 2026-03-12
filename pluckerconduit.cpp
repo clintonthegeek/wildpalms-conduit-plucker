@@ -219,7 +219,11 @@ bool PluckerConduit::installResults(Sync::SyncContext *context)
 
     // Check if Palm viewer needs installing
     if (context->deviceLink) {
-        KPilotDeviceLink *link = context->deviceLink;
+        auto *link = dynamic_cast<KPilotDeviceLink*>(context->deviceLink);
+        if (!link) {
+            Q_EMIT errorOccurred(QStringLiteral("Plucker requires a real device connection"));
+            return false;
+        }
         if (!link->findDatabase(QStringLiteral("Plucker"))) {
             QString viewerDir = viewerPath();
             if (!viewerDir.isEmpty()) {
