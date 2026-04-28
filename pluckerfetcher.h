@@ -21,11 +21,13 @@ public:
     };
 
     explicit PluckerFetcher(QObject *parent = nullptr);
+    virtual ~PluckerFetcher() = default;
 
     /// Synchronous. Spawns python3 + Spider.py with channel-derived
     /// CLI args, awaits completion (up to timeoutMs), reads back the
     /// produced `<docFile>.pdb` from a fresh QTemporaryDir.
-    Result fetch(const PluckerChannel &channel, int timeoutMs = 300000);
+    /// Virtual so tests can substitute a no-subprocess fake.
+    virtual Result fetch(const PluckerChannel &channel, int timeoutMs = 300000);
 
     void setSpiderScriptPath(const QString &absPath)        { m_spiderOverride = absPath; }
     void setPythonExecutable(const QString &execName)       { m_pythonOverride = execName; }
