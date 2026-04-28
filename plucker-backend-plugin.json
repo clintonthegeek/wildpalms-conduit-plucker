@@ -1,0 +1,16 @@
+{
+    "KPlugin": {
+        "Name": "Plucker",
+        "Description": "Fetch web content as Palm Plucker documents",
+        "Icon": "text-html",
+        "Authors": [{ "Name": "Clinton Ignatov" }],
+        "License": "GPL",
+        "Version": "2.0.0",
+        "Category": "Sync",
+        "Id": "plucker"
+    },
+    "X-WildPalms-PluginType":   "backend",
+    "X-WildPalms-PalmDatabases": [],
+    "X-WildPalms-DefaultEnabled": false,
+    "X-WildPalms-SortOrder":     50
+}
