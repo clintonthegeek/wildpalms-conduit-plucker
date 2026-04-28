@@ -46,7 +46,7 @@ QList<CollectionInfo> PluckerBlobBackend::availableCollections()
     boot.name = QStringLiteral("Plucker Bootstrap PRCs");
     boot.type = QStringLiteral("plucker");
 
-    return {channels, boot};
+    return {boot, channels};
 }
 
 CollectionInfo PluckerBlobBackend::collectionInfo(const QString &collectionId)
