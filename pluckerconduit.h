@@ -52,6 +52,8 @@ Q_SIGNALS:
     void progressUpdated(int current, int total, const QString &message);
 
 private:
+    using PluckerChannel = WildPalms::PluckerPlugin::PluckerChannel;
+
     bool spiderChannel(const PluckerChannel &channel, const QString &outputDir);
     QString findPython() const;
     QString parserPath() const;

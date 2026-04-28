@@ -17,6 +17,8 @@ class PluckerChannelDialog : public QDialog
 {
     Q_OBJECT
 public:
+    using PluckerChannel = WildPalms::PluckerPlugin::PluckerChannel;
+
     explicit PluckerChannelDialog(QWidget *parent = nullptr);
     PluckerChannelDialog(const PluckerChannel &channel, QWidget *parent = nullptr);
 

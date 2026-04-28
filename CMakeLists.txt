@@ -8,6 +8,8 @@ kcoreaddons_add_plugin(wildpalms_plucker
         pluckerchanneldialog.h
         pluckerconfig.cpp
         pluckerconfig.h
+        pluckerchannel.cpp
+        pluckerchannel.h
     INSTALL_NAMESPACE "wildpalms/conduits"
 )
 

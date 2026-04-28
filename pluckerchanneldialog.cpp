@@ -32,7 +32,7 @@ PluckerChannelDialog::PluckerChannelDialog(const PluckerChannel &channel,
     loadFromChannel();
 }
 
-PluckerChannel PluckerChannelDialog::channel() const
+PluckerChannelDialog::PluckerChannel PluckerChannelDialog::channel() const
 {
     return m_channel;
 }

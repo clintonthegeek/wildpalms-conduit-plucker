@@ -31,6 +31,8 @@ private Q_SLOTS:
     void onSelectionChanged();
 
 private:
+    using PluckerChannel = WildPalms::PluckerPlugin::PluckerChannel;
+
     void populateList();
     void updateDetailPanel(const PluckerChannel &channel);
 
