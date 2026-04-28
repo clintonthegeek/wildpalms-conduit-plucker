@@ -101,7 +101,36 @@ QList<BackendRecord> PluckerBlobBackend::loadChannelRecords()
 
 QList<BackendRecord> PluckerBlobBackend::loadBootstrapRecords()
 {
-    return {};   // implemented in Task 6
+    QList<BackendRecord> records;
+    if (!m_device) return records;
+    if (m_device->hasDatabase(QStringLiteral("Plucker"))) return records;
+
+    const QDateTime now = QDateTime::currentDateTime();
+
+    auto makeRecord = [&now](const QString &id, const QString &name,
+                              const QByteArray &bytes) {
+        BackendRecord r;
+        r.id           = id;
+        r.type         = QStringLiteral("plucker-bootstrap");
+        r.displayName  = name;
+        r.data         = bytes;
+        r.contentHash  = QString::fromLatin1(
+            QCryptographicHash::hash(bytes, QCryptographicHash::Sha256).toHex());
+        r.lastModified = now;
+        return r;
+    };
+
+    if (!m_sysZLibBytes.isEmpty()) {
+        records.append(makeRecord(QStringLiteral("bootstrap:syszlib"),
+                                   QStringLiteral("SysZLib.prc"),
+                                   m_sysZLibBytes));
+    }
+    if (!m_viewerBytes.isEmpty()) {
+        records.append(makeRecord(QStringLiteral("bootstrap:viewer"),
+                                   QStringLiteral("viewer_en.prc"),
+                                   m_viewerBytes));
+    }
+    return records;
 }
 
 std::optional<BackendRecord> PluckerBlobBackend::loadRecord(const QString &recordId)
