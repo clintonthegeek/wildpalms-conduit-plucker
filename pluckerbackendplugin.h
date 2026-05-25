@@ -49,8 +49,7 @@ public:
         return { QStringLiteral("memo"),
                  QStringLiteral("calendar"),
                  QStringLiteral("todo"),
-                 QStringLiteral("contacts"),
-                 QStringLiteral("webcalendar") };
+                 QStringLiteral("contacts") };
     }
 
     // Test/UI accessors.
