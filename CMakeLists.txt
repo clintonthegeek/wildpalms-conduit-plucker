@@ -13,13 +13,6 @@ target_include_directories(wildpalms_plucker_v2
     PRIVATE
         ${CMAKE_SOURCE_DIR}/src
 )
-# See calendar plugin's CMakeLists for why this BEFORE include is
-# required (Kalburator::Sync ordering vs WildPalmsCore's legacy
-# ::Sync include).
-target_include_directories(wildpalms_plucker_v2 BEFORE
-    PRIVATE
-        $<TARGET_PROPERTY:Kalburator::Sync,INTERFACE_INCLUDE_DIRECTORIES>
-)
 target_link_libraries(wildpalms_plucker_v2
     PRIVATE
         WildPalmsCore

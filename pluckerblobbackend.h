@@ -6,7 +6,7 @@
 #include <QObject>
 #include <QString>
 
-#include <iblobbackend.h>
+#include <kalburator/blob/iblobbackend.h>
 
 #include "pluckerchannel.h"
 
